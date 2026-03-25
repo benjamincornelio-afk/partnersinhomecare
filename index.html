@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Services</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --primary:#3A1F04; --secondary:#8EC22B; --light:#F9F1E8; --dark:#222; }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif}
+    body{background:var(--light);color:var(--dark)}
+
+    header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .logo{font-size:20px;font-weight:700;color:var(--primary)}
+    nav{display:flex}
+    nav a{margin-left:20px;text-decoration:none;color:var(--dark);font-weight:500}
+    .menu-toggle{display:none;font-size:26px;cursor:pointer}
+
+    /* Sidebar */
+    .sidebar{position:fixed;top:0;right:-300px;width:300px;height:100%;background:var(--secondary);transition:.3s;z-index:2000;padding:20px}
+    .sidebar.active{right:0}
+    .sidebar .close-btn{text-align:right;font-size:22px;cursor:pointer;margin-bottom:20px}
+    .sidebar a{display:block;padding:15px;margin-bottom:10px;background:rgba(255,255,255,.2);text-decoration:none;color:#000;border-radius:5px}
+    .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:none;z-index:1500}
+    .overlay.active{display:block}
+
+    /* HERO SLIDER */
+    .hero{position:relative;height:80vh;overflow:hidden;color:#fff}
+    .slides{display:flex;height:100%;width:400%;transition:transform .6s ease}
+    .slide{min-width:100%;height:100%;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+    .overlay-dark{position:absolute;inset:0;background:rgba(58,31,4,.65)}
+    .hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+    .hero h1{font-size:42px;margin-bottom:10px}
+    .hero p{margin-bottom:20px}
+    .btn{background:var(--secondary);color:#fff;padding:12px 25px;border-radius:25px;text-decoration:none}
+
+    /* Dots */
+    .dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.5;cursor:pointer}
+    .dot.active{opacity:1}
+
+    section{padding:60px 20px}
+    .section-title{text-align:center;margin-bottom:30px;color:var(--primary)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+
+    footer{background:var(--primary);color:#fff;text-align:center;padding:20px}
+
+    @media(max-width:768px){nav{display:none}.menu-toggle{display:block}.hero h1{font-size:28px}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HealthCare+</div>
+  <div class="menu-toggle" onclick="openMenu()">☰</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="sidebar" id="sidebar">
+  <div class="close-btn" onclick="closeMenu()">✖ Close</div>
+  <a href="#home" onclick="closeMenu()">Welcome</a>
+  <a href="#about" onclick="closeMenu()">Our Commitment</a>
+  <a href="#services" onclick="closeMenu()">Our Services</a>
+  <a href="#blog" onclick="closeMenu()">Our Blog</a>
+  <a href="#contact" onclick="closeMenu()">Need Help?</a>
+</div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
+  <div class="slides" id="slides">
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1584515933487-779824d29309')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1576765607924-3f8b8b5b7c6a')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1580281657527-47b3c2f1d3c9')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1607746882042-944635dfe10e')"></div>
+  </div>
+  <div class="overlay-dark"></div>
+
+  <div class="hero-content">
+    <h1>Compassionate Care at Home</h1>
+    <p>Providing professional and reliable healthcare services.</p>
+    <a href="#contact" class="btn">Get Started</a>
+  </div>
+
+  <div class="dots" id="dots"></div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Us</h2>
+  <div class="grid">
+    <div class="card"><h3>Our Mission</h3><p>Deliver quality healthcare services.</p></div>
+    <div class="card"><h3>Our Vision</h3><p>Trusted home healthcare provider.</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Services</h2>
+  <div class="grid">
+    <div class="card"><h3>Nursing Care</h3></div>
+    <div class="card"><h3>Therapy</h3></div>
+    <div class="card"><h3>Personal Care</h3></div>
+  </div>
+</section>
+
+<section id="blog">
+  <h2 class="section-title">Blog</h2>
+  <div class="grid">
+    <div class="card"><h3>Health Tips</h3></div>
+    <div class="card"><h3>Caregiving</h3></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="card">
+    <input type="text" placeholder="Your Name"><br><br>
+    <input type="email" placeholder="Your Email"><br><br>
+    <textarea placeholder="Message"></textarea><br><br>
+    <button class="btn">Send</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Healthcare+</p>
+</footer>
+
+<script>
+function openMenu(){document.getElementById('sidebar').classList.add('active');document.getElementById('overlay').classList.add('active');}
+function closeMenu(){document.getElementById('sidebar').classList.remove('active');document.getElementById('overlay').classList.remove('active');}
+
+// SLIDER
+let index=0;
+const slides=document.getElementById('slides');
+const total=4;
+const dotsContainer=document.getElementById('dots');
+
+for(let i=0;i<total;i++){
+  const d=document.createElement('div');
+  d.classList.add('dot');
+  if(i===0)d.classList.add('active');
+  d.onclick=()=>goToSlide(i);
+  dotsContainer.appendChild(d);
+}
+
+function updateDots(){
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.classList.toggle('active',i===index);
+  });
+}
+
+function goToSlide(i){
+  index=i;
+  slides.style.transform=`translateX(-${index*100}%)`;
+  updateDots();
+}
+
+function autoSlide(){
+  index=(index+1)%total;
+  goToSlide(index);
+}
+
+setInterval(autoSlide,4000);
+</script>
+
+</body>
+</html>
